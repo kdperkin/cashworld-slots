@@ -22,6 +22,12 @@ namespace CashWorld.Slots
         [Tooltip("Backend base URL, no trailing slash.")]
         public string baseUrl = "https://cashworld-backend-production.up.railway.app";
 
+        [Tooltip("Skip the sign-in card and start the game straight away. In the WebGL build the arcade page hands us the signed-in player's token (?token=...); in the editor it starts in demo unless a test login is stored.")]
+        public bool autoStart = true;
+
+        // So the sign-in card knows, before any instance exists, whether to show itself at boot.
+        public static bool AutoStart = true;
+
         public string AccessToken { get; private set; }
         public string Username { get; private set; }
         public long Points { get; private set; }
@@ -45,9 +51,95 @@ namespace CashWorld.Slots
         {
             if (Instance != null && Instance != this) { Destroy(gameObject); return; }
             Instance = this;
+            AutoStart = autoStart;
         }
 
-        private void Start() => StartCoroutine(BalancePoll());
+        private void Start()
+        {
+            StartCoroutine(BootFlow());
+            StartCoroutine(BalancePoll());
+        }
+
+        /// <summary>
+        /// Decides how the game opens. With autoStart on, the sign-in card never appears:
+        ///   - WebGL: if the arcade page passed a session token (?token=...), sign in with it → real points.
+        ///   - Editor: if a test login is stored on this machine (EditorPrefs, never in the build or repo), sign in with it.
+        ///   - Otherwise: start in demo so the game is playable right away.
+        /// With autoStart off, the old sign-in card drives everything, exactly as before.
+        /// </summary>
+        private IEnumerator BootFlow()
+        {
+            SlotsLogin.Visible = !autoStart;     // the card only shows when auto-start is turned off
+            yield return null;                   // let the slot machine finish building its HUD first
+            var machine = FindAnyObjectByType<GalaxySlotMachine>();
+            if (!autoStart) yield break;
+
+            string token = ExternalToken();
+#if UNITY_EDITOR
+            if (string.IsNullOrEmpty(token))
+            {
+                string u = UnityEditor.EditorPrefs.GetString("CashWorldSlots.TestUser", "");
+                string p = UnityEditor.EditorPrefs.GetString("CashWorldSlots.TestPass", "");
+                if (u.Length > 0 && p.Length > 0)
+                {
+                    bool done = false, good = false;
+                    Login(u, p, (ok, info) => { good = ok; done = true; });
+                    while (!done) yield return null;
+                    if (good) { machine?.UseServer(); yield break; }
+                }
+            }
+#endif
+            if (!string.IsNullOrEmpty(token))
+            {
+                bool done = false, good = false;
+                yield return StartCoroutine(TokenSignIn(token, ok => { good = ok; done = true; }));
+                if (good) { machine?.UseServer(); yield break; }
+            }
+            machine?.UseDemo();                  // no account on hand → practice credits, no card
+        }
+
+        /// <summary>In the WebGL build the arcade page carries the signed-in player's token in the URL: ...index.html?token=XXXX</summary>
+        private static string ExternalToken()
+        {
+            string url = Application.absoluteURL;
+            if (string.IsNullOrEmpty(url)) return null;
+            int i = url.IndexOf("token=", StringComparison.Ordinal);
+            if (i < 0) return null;
+            i += 6;
+            int j = url.IndexOf('&', i);
+            string t = j < 0 ? url.Substring(i) : url.Substring(i, j - i);
+            return UnityWebRequest.UnEscapeURL(t);
+        }
+
+        /// <summary>Signs in using a session token the arcade already issued, instead of a username and password.</summary>
+        private IEnumerator TokenSignIn(string token, Action<bool> done)
+        {
+            AccessToken = token;
+            using (var req = UnityWebRequest.Get(baseUrl + "/api/slots/config"))
+            {
+                req.SetRequestHeader("Authorization", "Bearer " + token);
+                req.timeout = 10;
+                yield return req.SendWebRequest();
+                if (req.result != UnityWebRequest.Result.Success) { Logout(); done?.Invoke(false); yield break; }
+                var cfg = JsonUtility.FromJson<ConfigResponse>(req.downloadHandler.text);
+                CanPlay = cfg != null && cfg.canPlay;
+            }
+            using (var req = UnityWebRequest.Get(baseUrl + "/api/cashier/me"))
+            {
+                req.SetRequestHeader("Authorization", "Bearer " + token);
+                req.timeout = 10;
+                yield return req.SendWebRequest();
+                if (req.result == UnityWebRequest.Result.Success)
+                {
+                    var me = JsonUtility.FromJson<MeResponse>(req.downloadHandler.text);
+                    if (me != null && me.balance >= 0) Points = (long)me.balance;
+                }
+            }
+            if (string.IsNullOrEmpty(Username)) Username = "PLAYER";
+            if (!CanPlay) { Logout(); done?.Invoke(false); yield break; }
+            BalanceUpdated?.Invoke(Points);
+            done?.Invoke(true);
+        }
 
         [Serializable] private class LoginBody { public string username; public string password; }
         [Serializable] private class LoginUser { public string username; public string role; }

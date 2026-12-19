@@ -8,7 +8,7 @@ namespace CashWorld.Slots
     /// </summary>
     public class SlotsLogin : MonoBehaviour
     {
-        public static bool Visible { get; private set; } = true;
+        public static bool Visible { get; set; } = false;
 
         private string _user = "", _pass = "", _message = "";
         private bool _busy;
@@ -16,7 +16,7 @@ namespace CashWorld.Slots
         private int _styleHeight;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void Reset() { Visible = true; }
+        private static void Reset() { Visible = !SlotsServer.AutoStart; }
 
         public void Open() { Visible = true; _message = ""; }
         public void PlayDemo() { Visible = false; _message = ""; FindAnyObjectByType<GalaxySlotMachine>()?.UseDemo(); }
