@@ -93,7 +93,7 @@ namespace CashWorld.Slots
         private int _spinCount;
         private float _idleTimer;
         private Camera _cam;
-        private AudioSource _sfx, _loop;
+        private AudioSource _sfx, _loop, _ambient;
         private TextMeshPro _balanceText, _winText, _betText, _message;
         private Transform _spinButton, _betDown, _betUp;
         private readonly List<Renderer> _bulbs = new List<Renderer>();
@@ -130,6 +130,11 @@ namespace CashWorld.Slots
             _sfx.playOnAwake = false;
             _loop = gameObject.AddComponent<AudioSource>();
             _loop.playOnAwake = false; _loop.loop = true; _loop.volume = 0.28f;
+            // the cabinet's motor hum: a quiet bed so the machine is never dead silent
+            _ambient = gameObject.AddComponent<AudioSource>();
+            _ambient.playOnAwake = false; _ambient.loop = true; _ambient.volume = 0.12f;
+            _ambient.clip = Clip("12_Machine_Motor_Hum");
+            if (_ambient.clip) _ambient.Play();
 
             BuildMaterials();
             BuildBackdrop();
@@ -525,6 +530,7 @@ namespace CashWorld.Slots
             ClearWins();
             ShowMessage("GOOD LUCK!", CasinoText.Style.Info);
             Play("01_Lever_Pull", 0.8f);
+            Play("02_Lever_Release", 0.6f);
 
             // ask for the result while the reels are already spinning
             SpinResult res = null;
@@ -582,6 +588,7 @@ namespace CashWorld.Slots
             {
                 ShowBanner("Effects/WinBanners/Big_Win_HD");
                 CasinoFx.Win(new Vector3(0f, 0.3f, -2f), multiple * 3f, true, 6f);
+                Play("Big_Win", 0.9f);
                 Play("08_Coin_Shower", 0.8f);
                 Play("09_Jackpot_Chime", 0.9f);
                 ShowMessage(multiple >= 50f ? "MEGA WIN!" : multiple >= 25f ? "SUPER WIN!" : "BIG WIN!", CasinoText.Style.Win);
