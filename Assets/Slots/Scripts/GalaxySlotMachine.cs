@@ -273,7 +273,7 @@ namespace CashWorld.Slots
             Box("MarqueeEdgeTop", new Vector3(0f, my + 1.35f, -0.25f), new Vector3(W + 2 * t + 1.9f, 0.14f, 0.3f), _gold);
             Box("MarqueeNeon", new Vector3(0f, my - 1.1f, -0.32f), new Vector3(W * 0.82f, 0.06f, 0.06f), _trimPink);
             var ttl = Text("Title", new Vector3(0f, my + 0.3f, -0.42f), new Vector2(10.5f, 1.55f), title, CasinoText.Style.Title, 16f);
-            ttl.characterSpacing = 6f;
+            CasinoText.ApplyAlphabet(ttl, title, CasinoText.Style.Title, 4f);   // the CashWorld Cannon letters (plain font if the set isn't built)
             Text("Subtitle", new Vector3(0f, my - 0.62f, -0.42f), new Vector2(7f, 0.55f), subtitle, CasinoText.Style.Info, 6f).characterSpacing = 18f;
 
             // pillars with chasing bulbs
@@ -820,14 +820,14 @@ namespace CashWorld.Slots
         private void UpdateHud()
         {
             if (_balanceText) CasinoText.Apply(_balanceText, Money(_balance), CasinoText.Style.Balance);
-            if (_winText) CasinoText.Apply(_winText, _win > 0 ? Money(_win) : "-", CasinoText.Style.Win);
+            if (_winText) CasinoText.ApplyAlphabet(_winText, _win > 0 ? Money(_win) : "-", CasinoText.Style.Win, 3f);
             if (_betText) CasinoText.Apply(_betText, Money(Bet), CasinoText.Style.Bet);
             if (_modeTag) _modeTag.text = _online ? "POINTS" : "DEMO CREDITS";
         }
 
         private void ShowMessage(string text, CasinoText.Style style)
         {
-            if (_message) CasinoText.Apply(_message, text, style);
+            if (_message) CasinoText.ApplyAlphabet(_message, text, style, 2f);   // CashWorld Cannon letters
         }
 
         private static AudioClip Clip(string name) => Resources.Load<AudioClip>("Audio/SlotPack/" + name);

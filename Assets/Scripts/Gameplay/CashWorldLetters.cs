@@ -5,10 +5,11 @@ using UnityEngine;
 namespace FishShooter.Gameplay
 {
     /// <summary>
-    /// The official CashWorld lettering. Turns any text into the CashWorld Casino Alphabet sprites
-    /// (A–Z, 0–9, $ % &amp; @ ! ? # + − × ÷ =). Characters the alphabet does not have, like "." or ":", keep the normal font.
-    /// Used for banners, warnings, wins and character tags. The balance and the buttons keep the plain font.
-    /// Build the sprite set with CashWorld > Build Alphabet Letters.
+    /// The official CashWorld lettering (CashWorld Cannon Type System, shared by every CashWorld game).
+    /// Turns text into the alphabet sprites: A–Z, 0–9, $ % &amp; ! ? + − × ÷ = ★ . , :
+    /// Characters the alphabet does not have keep the normal font. Lowercase is drawn as capitals.
+    /// The sprite set is Resources/CashWorldAlphabet, built by CashWorld > Build Alphabet Letters
+    /// from Assets/CashWorld/Alphabet.
     /// </summary>
     public static class CashWorldLetters
     {
@@ -39,11 +40,8 @@ namespace FishShooter.Gameplay
             if (string.IsNullOrEmpty(text)) return text;
             text = text.Replace(".00", "");
             var sb = new StringBuilder(text.Length * 20);
-            for (int i = 0; i < text.Length; i++)
+            foreach (char c in text)
             {
-                char c = text[i];
-                // thousands separators between digits are dropped: "1,000" -> "1000"
-                if (c == ',' && i > 0 && i + 1 < text.Length && char.IsDigit(text[i - 1]) && char.IsDigit(text[i + 1])) continue;
                 string name = NameFor(c);
                 if (name != null) sb.Append("<sprite name=\"").Append(name).Append("\">");
                 else if (c == '<') sb.Append("<noparse><</noparse>");
@@ -52,7 +50,8 @@ namespace FishShooter.Gameplay
             return sb.ToString();
         }
 
-        private static string NameFor(char c)
+        /// <summary>The sprite name for a character, or null when the alphabet has no glyph for it.</summary>
+        public static string NameFor(char c)
         {
             if (c >= 'a' && c <= 'z') c = (char)(c - 32);
             if ((c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')) return c.ToString();
@@ -61,15 +60,17 @@ namespace FishShooter.Gameplay
                 case '$': return "dollar";
                 case '%': return "percent";
                 case '&': return "amp";
-                case '@': return "at";
                 case '!': return "exclaim";
                 case '?': return "question";
-                case '#': return "hash";
                 case '+': return "plus";
                 case '-': case '\u2212': return "minus";
-                case '\u00D7': return "times";
-                case '\u00F7': return "divide";
+                case '\u00D7': return "times";     // ×
+                case '\u00F7': return "divide";    // ÷
                 case '=': return "equals";
+                case '*': case '\u2605': return "star";   // ★
+                case '.': return "period";
+                case ',': return "comma";
+                case ':': return "colon";
                 default: return null;
             }
         }

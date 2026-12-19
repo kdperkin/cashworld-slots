@@ -1,0 +1,702 @@
+[
+  {
+    "character": "A",
+    "asset": "A",
+    "png": "PNG_1024/A.png",
+    "svg": "SVG_Vector/A.svg",
+    "glb": "GLB_3D/A.glb",
+    "alpha_bounds": [
+      149,
+      133,
+      916,
+      899
+    ],
+    "advance_px": 725
+  },
+  {
+    "character": "B",
+    "asset": "B",
+    "png": "PNG_1024/B.png",
+    "svg": "SVG_Vector/B.svg",
+    "glb": "GLB_3D/B.glb",
+    "alpha_bounds": [
+      195,
+      133,
+      869,
+      899
+    ],
+    "advance_px": 632
+  },
+  {
+    "character": "C",
+    "asset": "C",
+    "png": "PNG_1024/C.png",
+    "svg": "SVG_Vector/C.svg",
+    "glb": "GLB_3D/C.glb",
+    "alpha_bounds": [
+      172,
+      123,
+      892,
+      910
+    ],
+    "advance_px": 678
+  },
+  {
+    "character": "D",
+    "asset": "D",
+    "png": "PNG_1024/D.png",
+    "svg": "SVG_Vector/D.svg",
+    "glb": "GLB_3D/D.glb",
+    "alpha_bounds": [
+      169,
+      133,
+      895,
+      899
+    ],
+    "advance_px": 684
+  },
+  {
+    "character": "E",
+    "asset": "E",
+    "png": "PNG_1024/E.png",
+    "svg": "SVG_Vector/E.svg",
+    "glb": "GLB_3D/E.glb",
+    "alpha_bounds": [
+      185,
+      133,
+      880,
+      899
+    ],
+    "advance_px": 653
+  },
+  {
+    "character": "F",
+    "asset": "F",
+    "png": "PNG_1024/F.png",
+    "svg": "SVG_Vector/F.svg",
+    "glb": "GLB_3D/F.glb",
+    "alpha_bounds": [
+      192,
+      133,
+      872,
+      899
+    ],
+    "advance_px": 638
+  },
+  {
+    "character": "G",
+    "asset": "G",
+    "png": "PNG_1024/G.png",
+    "svg": "SVG_Vector/G.svg",
+    "glb": "GLB_3D/G.glb",
+    "alpha_bounds": [
+      172,
+      123,
+      893,
+      910
+    ],
+    "advance_px": 679
+  },
+  {
+    "character": "H",
+    "asset": "H",
+    "png": "PNG_1024/H.png",
+    "svg": "SVG_Vector/H.svg",
+    "glb": "GLB_3D/H.glb",
+    "alpha_bounds": [
+      146,
+      133,
+      918,
+      899
+    ],
+    "advance_px": 729
+  },
+  {
+    "character": "I",
+    "asset": "I",
+    "png": "PNG_1024/I.png",
+    "svg": "SVG_Vector/I.svg",
+    "glb": "GLB_3D/I.glb",
+    "alpha_bounds": [
+      345,
+      133,
+      719,
+      899
+    ],
+    "advance_px": 331
+  },
+  {
+    "character": "J",
+    "asset": "J",
+    "png": "PNG_1024/J.png",
+    "svg": "SVG_Vector/J.svg",
+    "glb": "GLB_3D/J.glb",
+    "alpha_bounds": [
+      217,
+      133,
+      848,
+      910
+    ],
+    "advance_px": 589
+  },
+  {
+    "character": "K",
+    "asset": "K",
+    "png": "PNG_1024/K.png",
+    "svg": "SVG_Vector/K.svg",
+    "glb": "GLB_3D/K.glb",
+    "alpha_bounds": [
+      134,
+      133,
+      930,
+      899
+    ],
+    "advance_px": 754
+  },
+  {
+    "character": "L",
+    "asset": "L",
+    "png": "PNG_1024/L.png",
+    "svg": "SVG_Vector/L.svg",
+    "glb": "GLB_3D/L.glb",
+    "alpha_bounds": [
+      247,
+      133,
+      818,
+      899
+    ],
+    "advance_px": 529
+  },
+  {
+    "character": "M",
+    "asset": "M",
+    "png": "PNG_1024/M.png",
+    "svg": "SVG_Vector/M.svg",
+    "glb": "GLB_3D/M.glb",
+    "alpha_bounds": [
+      85,
+      174,
+      979,
+      899
+    ],
+    "advance_px": 852
+  },
+  {
+    "character": "N",
+    "asset": "N",
+    "png": "PNG_1024/N.png",
+    "svg": "SVG_Vector/N.svg",
+    "glb": "GLB_3D/N.glb",
+    "alpha_bounds": [
+      141,
+      133,
+      923,
+      899
+    ],
+    "advance_px": 740
+  },
+  {
+    "character": "O",
+    "asset": "O",
+    "png": "PNG_1024/O.png",
+    "svg": "SVG_Vector/O.svg",
+    "glb": "GLB_3D/O.glb",
+    "alpha_bounds": [
+      170,
+      123,
+      895,
+      910
+    ],
+    "advance_px": 683
+  },
+  {
+    "character": "P",
+    "asset": "P",
+    "png": "PNG_1024/P.png",
+    "svg": "SVG_Vector/P.svg",
+    "glb": "GLB_3D/P.glb",
+    "alpha_bounds": [
+      189,
+      133,
+      876,
+      899
+    ],
+    "advance_px": 645
+  },
+  {
+    "character": "Q",
+    "asset": "Q",
+    "png": "PNG_1024/Q.png",
+    "svg": "SVG_Vector/Q.svg",
+    "glb": "GLB_3D/Q.glb",
+    "alpha_bounds": [
+      170,
+      123,
+      895,
+      947
+    ],
+    "advance_px": 683
+  },
+  {
+    "character": "R",
+    "asset": "R",
+    "png": "PNG_1024/R.png",
+    "svg": "SVG_Vector/R.svg",
+    "glb": "GLB_3D/R.glb",
+    "alpha_bounds": [
+      189,
+      133,
+      876,
+      899
+    ],
+    "advance_px": 645
+  },
+  {
+    "character": "S",
+    "asset": "S",
+    "png": "PNG_1024/S.png",
+    "svg": "SVG_Vector/S.svg",
+    "glb": "GLB_3D/S.glb",
+    "alpha_bounds": [
+      197,
+      123,
+      868,
+      910
+    ],
+    "advance_px": 628
+  },
+  {
+    "character": "T",
+    "asset": "T",
+    "png": "PNG_1024/T.png",
+    "svg": "SVG_Vector/T.svg",
+    "glb": "GLB_3D/T.glb",
+    "alpha_bounds": [
+      201,
+      133,
+      863,
+      899
+    ],
+    "advance_px": 619
+  },
+  {
+    "character": "U",
+    "asset": "U",
+    "png": "PNG_1024/U.png",
+    "svg": "SVG_Vector/U.svg",
+    "glb": "GLB_3D/U.glb",
+    "alpha_bounds": [
+      174,
+      133,
+      891,
+      910
+    ],
+    "advance_px": 674
+  },
+  {
+    "character": "V",
+    "asset": "V",
+    "png": "PNG_1024/V.png",
+    "svg": "SVG_Vector/V.svg",
+    "glb": "GLB_3D/V.glb",
+    "alpha_bounds": [
+      155,
+      133,
+      910,
+      899
+    ],
+    "advance_px": 712
+  },
+  {
+    "character": "W",
+    "asset": "W",
+    "png": "PNG_1024/W.png",
+    "svg": "SVG_Vector/W.svg",
+    "glb": "GLB_3D/W.glb",
+    "alpha_bounds": [
+      85,
+      215,
+      979,
+      899
+    ],
+    "advance_px": 852
+  },
+  {
+    "character": "X",
+    "asset": "X",
+    "png": "PNG_1024/X.png",
+    "svg": "SVG_Vector/X.svg",
+    "glb": "GLB_3D/X.glb",
+    "alpha_bounds": [
+      118,
+      133,
+      947,
+      899
+    ],
+    "advance_px": 787
+  },
+  {
+    "character": "Y",
+    "asset": "Y",
+    "png": "PNG_1024/Y.png",
+    "svg": "SVG_Vector/Y.svg",
+    "glb": "GLB_3D/Y.glb",
+    "alpha_bounds": [
+      164,
+      133,
+      901,
+      899
+    ],
+    "advance_px": 695
+  },
+  {
+    "character": "Z",
+    "asset": "Z",
+    "png": "PNG_1024/Z.png",
+    "svg": "SVG_Vector/Z.svg",
+    "glb": "GLB_3D/Z.glb",
+    "alpha_bounds": [
+      170,
+      133,
+      894,
+      899
+    ],
+    "advance_px": 681
+  },
+  {
+    "character": "0",
+    "asset": "0",
+    "png": "PNG_1024/0.png",
+    "svg": "SVG_Vector/0.svg",
+    "glb": "GLB_3D/0.glb",
+    "alpha_bounds": [
+      195,
+      123,
+      869,
+      910
+    ],
+    "advance_px": 631
+  },
+  {
+    "character": "1",
+    "asset": "1",
+    "png": "PNG_1024/1.png",
+    "svg": "SVG_Vector/1.svg",
+    "glb": "GLB_3D/1.glb",
+    "alpha_bounds": [
+      309,
+      133,
+      755,
+      899
+    ],
+    "advance_px": 403
+  },
+  {
+    "character": "2",
+    "asset": "2",
+    "png": "PNG_1024/2.png",
+    "svg": "SVG_Vector/2.svg",
+    "glb": "GLB_3D/2.glb",
+    "alpha_bounds": [
+      202,
+      123,
+      862,
+      899
+    ],
+    "advance_px": 617
+  },
+  {
+    "character": "3",
+    "asset": "3",
+    "png": "PNG_1024/3.png",
+    "svg": "SVG_Vector/3.svg",
+    "glb": "GLB_3D/3.glb",
+    "alpha_bounds": [
+      211,
+      123,
+      854,
+      910
+    ],
+    "advance_px": 600
+  },
+  {
+    "character": "4",
+    "asset": "4",
+    "png": "PNG_1024/4.png",
+    "svg": "SVG_Vector/4.svg",
+    "glb": "GLB_3D/4.glb",
+    "alpha_bounds": [
+      199,
+      133,
+      865,
+      899
+    ],
+    "advance_px": 624
+  },
+  {
+    "character": "5",
+    "asset": "5",
+    "png": "PNG_1024/5.png",
+    "svg": "SVG_Vector/5.svg",
+    "glb": "GLB_3D/5.glb",
+    "alpha_bounds": [
+      213,
+      133,
+      851,
+      910
+    ],
+    "advance_px": 596
+  },
+  {
+    "character": "6",
+    "asset": "6",
+    "png": "PNG_1024/6.png",
+    "svg": "SVG_Vector/6.svg",
+    "glb": "GLB_3D/6.glb",
+    "alpha_bounds": [
+      209,
+      123,
+      856,
+      910
+    ],
+    "advance_px": 605
+  },
+  {
+    "character": "7",
+    "asset": "7",
+    "png": "PNG_1024/7.png",
+    "svg": "SVG_Vector/7.svg",
+    "glb": "GLB_3D/7.glb",
+    "alpha_bounds": [
+      215,
+      133,
+      849,
+      899
+    ],
+    "advance_px": 591
+  },
+  {
+    "character": "8",
+    "asset": "8",
+    "png": "PNG_1024/8.png",
+    "svg": "SVG_Vector/8.svg",
+    "glb": "GLB_3D/8.glb",
+    "alpha_bounds": [
+      203,
+      123,
+      861,
+      910
+    ],
+    "advance_px": 615
+  },
+  {
+    "character": "9",
+    "asset": "9",
+    "png": "PNG_1024/9.png",
+    "svg": "SVG_Vector/9.svg",
+    "glb": "GLB_3D/9.glb",
+    "alpha_bounds": [
+      208,
+      123,
+      856,
+      910
+    ],
+    "advance_px": 606
+  },
+  {
+    "character": "$",
+    "asset": "dollar",
+    "png": "PNG_1024/dollar.png",
+    "svg": "SVG_Vector/dollar.svg",
+    "glb": "GLB_3D/dollar.glb",
+    "alpha_bounds": [
+      197,
+      38,
+      868,
+      995
+    ],
+    "advance_px": 628
+  },
+  {
+    "character": "%",
+    "asset": "percent",
+    "png": "PNG_1024/percent.png",
+    "svg": "SVG_Vector/percent.svg",
+    "glb": "GLB_3D/percent.glb",
+    "alpha_bounds": [
+      111,
+      123,
+      953,
+      910
+    ],
+    "advance_px": 799
+  },
+  {
+    "character": "&",
+    "asset": "ampersand",
+    "png": "PNG_1024/ampersand.png",
+    "svg": "SVG_Vector/ampersand.svg",
+    "glb": "GLB_3D/ampersand.glb",
+    "alpha_bounds": [
+      196,
+      123,
+      869,
+      910
+    ],
+    "advance_px": 630
+  },
+  {
+    "character": "!",
+    "asset": "exclamation",
+    "png": "PNG_1024/exclamation.png",
+    "svg": "SVG_Vector/exclamation.svg",
+    "glb": "GLB_3D/exclamation.glb",
+    "alpha_bounds": [
+      351,
+      133,
+      714,
+      908
+    ],
+    "advance_px": 320
+  },
+  {
+    "character": "?",
+    "asset": "question",
+    "png": "PNG_1024/question.png",
+    "svg": "SVG_Vector/question.svg",
+    "glb": "GLB_3D/question.glb",
+    "alpha_bounds": [
+      248,
+      124,
+      817,
+      908
+    ],
+    "advance_px": 527
+  },
+  {
+    "character": "+",
+    "asset": "plus",
+    "png": "PNG_1024/plus.png",
+    "svg": "SVG_Vector/plus.svg",
+    "glb": "GLB_3D/plus.glb",
+    "alpha_bounds": [
+      244,
+      284,
+      821,
+      871
+    ],
+    "advance_px": 535
+  },
+  {
+    "character": "-",
+    "asset": "minus",
+    "png": "PNG_1024/minus.png",
+    "svg": "SVG_Vector/minus.svg",
+    "glb": "GLB_3D/minus.glb",
+    "alpha_bounds": [
+      327,
+      469,
+      738,
+      717
+    ],
+    "advance_px": 368
+  },
+  {
+    "character": "×",
+    "asset": "multiply",
+    "png": "PNG_1024/multiply.png",
+    "svg": "SVG_Vector/multiply.svg",
+    "glb": "GLB_3D/multiply.glb",
+    "alpha_bounds": [
+      216,
+      269,
+      848,
+      885
+    ],
+    "advance_px": 589
+  },
+  {
+    "character": "÷",
+    "asset": "divide",
+    "png": "PNG_1024/divide.png",
+    "svg": "SVG_Vector/divide.svg",
+    "glb": "GLB_3D/divide.glb",
+    "alpha_bounds": [
+      244,
+      245,
+      820,
+      910
+    ],
+    "advance_px": 533
+  },
+  {
+    "character": "=",
+    "asset": "equals",
+    "png": "PNG_1024/equals.png",
+    "svg": "SVG_Vector/equals.svg",
+    "glb": "GLB_3D/equals.glb",
+    "alpha_bounds": [
+      225,
+      335,
+      840,
+      819
+    ],
+    "advance_px": 572
+  },
+  {
+    "character": "★",
+    "asset": "star",
+    "png": "PNG_1024/star.png",
+    "svg": "SVG_Vector/star.svg",
+    "glb": "GLB_3D/star.glb",
+    "alpha_bounds": [
+      104,
+      52,
+      960,
+      906
+    ],
+    "advance_px": 813
+  },
+  {
+    "character": ".",
+    "asset": "period",
+    "png": "PNG_1024/period.png",
+    "svg": "SVG_Vector/period.svg",
+    "glb": "GLB_3D/period.glb",
+    "alpha_bounds": [
+      400,
+      610,
+      665,
+      908
+    ],
+    "advance_px": 223
+  },
+  {
+    "character": ",",
+    "asset": "comma",
+    "png": "PNG_1024/comma.png",
+    "svg": "SVG_Vector/comma.svg",
+    "glb": "GLB_3D/comma.glb",
+    "alpha_bounds": [
+      374,
+      664,
+      691,
+      1024
+    ],
+    "advance_px": 274
+  },
+  {
+    "character": ":",
+    "asset": "colon",
+    "png": "PNG_1024/colon.png",
+    "svg": "SVG_Vector/colon.svg",
+    "glb": "GLB_3D/colon.glb",
+    "alpha_bounds": [
+      377,
+      336,
+      687,
+      908
+    ],
+    "advance_px": 268
+  }
+]
