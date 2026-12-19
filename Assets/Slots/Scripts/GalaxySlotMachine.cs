@@ -52,6 +52,8 @@ namespace CashWorld.Slots
 
         // 10 paylines, row index per reel (0 = top, 1 = middle, 2 = bottom); the same lines the server pays
         private static int[][] Lines => SlotMath.Lines;
+        // The Azure Thunder laser colour (matches the cannon bolt and the teal trim). Used to tint the CashWorld letters.
+        private static readonly Color LaserBlue = new Color(0.3f, 0.9f, 1f);
         private static readonly Color[] LineColors =
         {
             new Color(1f, 0.82f, 0.25f), new Color(0.3f, 0.95f, 1f), new Color(1f, 0.35f, 0.8f), new Color(0.5f, 1f, 0.4f),
@@ -273,7 +275,7 @@ namespace CashWorld.Slots
             Box("MarqueeEdgeTop", new Vector3(0f, my + 1.35f, -0.25f), new Vector3(W + 2 * t + 1.9f, 0.14f, 0.3f), _gold);
             Box("MarqueeNeon", new Vector3(0f, my - 1.1f, -0.32f), new Vector3(W * 0.82f, 0.06f, 0.06f), _trimPink);
             var ttl = Text("Title", new Vector3(0f, my + 0.3f, -0.42f), new Vector2(10.5f, 1.55f), title, CasinoText.Style.Title, 16f);
-            CasinoText.ApplyAlphabet(ttl, title, CasinoText.Style.Title, 4f);   // the CashWorld Cannon letters (plain font if the set isn't built)
+            CasinoText.ApplyAlphabet(ttl, title, CasinoText.Style.Title, 4f, LaserBlue);   // the CashWorld Cannon letters (plain font if the set isn't built)
             Text("Subtitle", new Vector3(0f, my - 0.62f, -0.42f), new Vector2(7f, 0.55f), subtitle, CasinoText.Style.Info, 6f).characterSpacing = 18f;
 
             // pillars with chasing bulbs
@@ -820,14 +822,14 @@ namespace CashWorld.Slots
         private void UpdateHud()
         {
             if (_balanceText) CasinoText.Apply(_balanceText, Money(_balance), CasinoText.Style.Balance);
-            if (_winText) CasinoText.ApplyAlphabet(_winText, _win > 0 ? Money(_win) : "-", CasinoText.Style.Win, 3f);
+            if (_winText) CasinoText.ApplyAlphabet(_winText, _win > 0 ? Money(_win) : "-", CasinoText.Style.Win, 3f, LaserBlue);
             if (_betText) CasinoText.Apply(_betText, Money(Bet), CasinoText.Style.Bet);
             if (_modeTag) _modeTag.text = _online ? "POINTS" : "DEMO CREDITS";
         }
 
         private void ShowMessage(string text, CasinoText.Style style)
         {
-            if (_message) CasinoText.ApplyAlphabet(_message, text, style, 2f);   // CashWorld Cannon letters
+            if (_message) CasinoText.ApplyAlphabet(_message, text, style, 2f, LaserBlue);   // CashWorld Cannon letters
         }
 
         private static AudioClip Clip(string name) => Resources.Load<AudioClip>("Audio/SlotPack/" + name);

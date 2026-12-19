@@ -94,13 +94,18 @@ namespace FishShooter.Gameplay
         /// Pop-ups (boss/level banners, big wins, warnings, free-spin timers) use the official CashWorld Casino
         /// Alphabet letters, spaced out. Characters the alphabet lacks (like ":") use the style's font.
         /// </summary>
-        public static void ApplyAlphabet(TMP_Text t, string text, Style s, float spacing = 6f)
+        /// <summary>
+        /// Writes text in the CashWorld Cannon letters. With no colour the letters keep their painted colours.
+        /// Pass a colour (e.g. the Azure Thunder laser) to tint every letter to that colour.
+        /// </summary>
+        public static void ApplyAlphabet(TMP_Text t, string text, Style s, float spacing = 6f, Color? tint = null)
         {
             if (t == null) return;
             if (CashWorldLetters.Asset == null) { Apply(t, text, s); return; }
             Dress(t, s);
-            t.enableVertexGradient = false;      // the letters keep their own painted colours
-            t.color = Color.white;
+            t.enableVertexGradient = false;
+            t.tintAllSprites = tint.HasValue;    // TMP multiplies each letter by the text colour when this is on
+            t.color = tint ?? Color.white;
             t.characterSpacing = spacing;
             t.wordSpacing = 20f;
             CashWorldLetters.Apply(t, text);
