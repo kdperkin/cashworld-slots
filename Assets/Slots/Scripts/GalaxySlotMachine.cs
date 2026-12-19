@@ -93,7 +93,7 @@ namespace CashWorld.Slots
         private int _spinCount;
         private float _idleTimer;
         private Camera _cam;
-        private AudioSource _sfx, _loop, _ambient;
+        private AudioSource _sfx, _loop;
         private TextMeshPro _balanceText, _winText, _betText, _message;
         private Transform _spinButton, _betDown, _betUp;
         private readonly List<Renderer> _bulbs = new List<Renderer>();
@@ -130,11 +130,6 @@ namespace CashWorld.Slots
             _sfx.playOnAwake = false;
             _loop = gameObject.AddComponent<AudioSource>();
             _loop.playOnAwake = false; _loop.loop = true; _loop.volume = 0.28f;
-            // the cabinet's motor hum: a quiet bed so the machine is never dead silent
-            _ambient = gameObject.AddComponent<AudioSource>();
-            _ambient.playOnAwake = false; _ambient.loop = true; _ambient.volume = 0.12f;
-            _ambient.clip = Clip("12_Machine_Motor_Hum");
-            if (_ambient.clip) _ambient.Play();
 
             BuildMaterials();
             BuildBackdrop();
