@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_RegalTideOtter
+  m_Shader: {fileID: 4800000, guid: c6721ed036a384d21b0511080ca1b7b1, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _EMISSION
+  - _NORMALMAP
+  m_LightmapFlags: 1
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: c73d70244ec8048c5b2c8448eab96fd9, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 2800000, guid: a651d9b1862fd408ebfb578266b0509b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EmissionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MetallicGlossMap:
+        m_Texture: {fileID: 2800000, guid: fd438773fbb2c44b2b8950455ff54df9, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _RimPower: 3
+    - _Smoothness: 0.55
+    - _SwimAmp: 0.14
+    - _SwimFreq: 1.7600001
+    - _SwimPhase: 0
+    - _SwimStyle: 7
+    - _SwimWaves: 0.5
+    - _SwimWidth: 0.00951008
+    m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _EmissionColor: {r: 0.105000004, g: 0.21000001, b: 0.35, a: 0.35}
+    - _RimColor: {r: 0.3, g: 0.6, b: 1, a: 0.9}
+    - _SwimCenter: {r: -0.000003170222, g: -0.000118754804, b: -0.000052580144, a: 0}
+    - _SwimFwd: {r: 0, g: -1, b: -0.000000119209275, a: 0}
+    - _SwimRange: {r: -0.006766121, g: 0.0070036305, b: -0.008069451, a: 0.00796429}
+    - _SwimSide: {r: 1, g: 0, b: 0, a: 0}
+    - _SwimUp: {r: 0, g: -0.000000119209275, b: 1, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

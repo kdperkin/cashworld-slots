@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_CelestialMedusa
+  m_Shader: {fileID: 4800000, guid: c6721ed036a384d21b0511080ca1b7b1, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _EMISSION
+  - _NORMALMAP
+  m_LightmapFlags: 1
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 5282a944a4a254041b78ccf60fd484b0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 2800000, guid: 9c4439dcc028647b889061ebf7a635c7, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EmissionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MetallicGlossMap:
+        m_Texture: {fileID: 2800000, guid: 20223da5d72bc4aa5b51f681a4c421dd, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _RimPower: 3
+    - _Smoothness: 0.55
+    - _SwimAmp: 0.07
+    - _SwimFreq: 2.08
+    - _SwimPhase: 0
+    - _SwimStyle: 3
+    - _SwimWaves: 0.5
+    - _SwimWidth: 0.0076090405
+    m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _EmissionColor: {r: 0.24499999, g: 0.105000004, b: 0.35, a: 0.35}
+    - _RimColor: {r: 0.7, g: 0.3, b: 1, a: 0.9}
+    - _SwimCenter: {r: -0.000028730137, g: -0.000014524907, b: 0.0000041746534, a: 0}
+    - _SwimFwd: {r: 0, g: -1, b: -0.000000119209275, a: 0}
+    - _SwimRange: {r: -0.0056048706, g: 0.0056339204, b: -0.009506342, a: 0.00951469}
+    - _SwimSide: {r: 1, g: 0, b: 0, a: 0}
+    - _SwimUp: {r: 0, g: -0.000000119209275, b: 1, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
