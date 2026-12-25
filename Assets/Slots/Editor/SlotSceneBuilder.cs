@@ -64,8 +64,9 @@ namespace CashWorld.Slots.EditorTools
             machine.backdrop = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Background/Meshy/Backdrop_7.png");
 
             // decorative companions floating either side of the machine (separate instances; the reel symbols are untouched)
-            AddCompanion("Poseidon Companion", "NeptunesGoldenDominion", new Vector3(-9.8f, -0.2f, 0.4f), 0f);
-            AddCompanion("Mermaid Companion", "NeonTreasureMermaid", new Vector3(9.8f, -0.2f, 0.4f), 2.1f);
+            // the models are posed in profile (Poseidon looks left, the mermaid looks right), so turn each to face the screen
+            AddCompanion("Poseidon Companion", "NeptunesGoldenDominion", new Vector3(-9.8f, -0.2f, 0.4f), -90f, 0f);
+            AddCompanion("Mermaid Companion", "NeonTreasureMermaid", new Vector3(9.8f, -0.2f, 0.4f), 90f, 2.1f);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             Debug.Log("[CashWorld Slots] Preview scene built: " + ScenePath);
@@ -118,14 +119,14 @@ namespace CashWorld.Slots.EditorTools
 
         /// <summary>A full-body character floating beside the machine, facing the player straight on. It is fitted to the
         /// reel height, given calm (non-glowing) material copies so its detail shows, and then floats gently in play.</summary>
-        private static void AddCompanion(string name, string prefabName, Vector3 pos, float phase)
+        private static void AddCompanion(string name, string prefabName, Vector3 pos, float yaw, float phase)
         {
             var prefab = Char(prefabName);
             if (!prefab) { Debug.LogWarning("[CashWorld Slots] Companion prefab missing: " + prefabName); return; }
             var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
             go.name = name;
             go.transform.position = pos;
-            go.transform.rotation = Quaternion.identity;   // straight on to the screen
+            go.transform.rotation = Quaternion.Euler(0f, yaw, 0f);   // turned toward the screen
             FloatingCharacter.FitAndCentre(go, 4.4f);
             CalmMaterials(go, prefabName);
             go.AddComponent<CompanionHover>().phase = phase;

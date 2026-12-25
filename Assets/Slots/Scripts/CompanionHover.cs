@@ -19,18 +19,20 @@ namespace CashWorld.Slots
 
         private Vector3 _anchor;
         private Vector3 _baseScale;
+        private Quaternion _baseRotation;
 
         private void Start()
         {
             _anchor = transform.position;
             _baseScale = transform.localScale;
+            _baseRotation = transform.rotation;
         }
 
         private void Update()
         {
             float t = Time.time * bobSpeed + phase;
             transform.position = _anchor + Vector3.up * (Mathf.Sin(t) * bobAmount);
-            transform.rotation = Quaternion.Euler(Mathf.Sin(t * 0.5f) * tiltDegrees, 0f, Mathf.Sin(t * 0.8f) * rollDegrees);
+            transform.rotation = _baseRotation * Quaternion.Euler(Mathf.Sin(t * 0.5f) * tiltDegrees, 0f, Mathf.Sin(t * 0.8f) * rollDegrees);
             transform.localScale = _baseScale * (1f + Mathf.Sin(t * 1.1f) * breathe);
         }
     }
