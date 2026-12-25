@@ -64,8 +64,8 @@ namespace CashWorld.Slots.EditorTools
             machine.backdrop = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Background/Meshy/Backdrop_7.png");
 
             // decorative companions floating either side of the machine (separate instances; the reel symbols are untouched)
-            AddCompanion("Poseidon Companion", "NeptunesGoldenDominion", new Vector3(-10f, -0.2f, 0.4f), 25f, 0f);
-            AddCompanion("Mermaid Companion", "NeonTreasureMermaid", new Vector3(10f, -0.2f, 0.4f), -25f, 2.1f);
+            AddCompanion("Poseidon Companion", "NeptunesGoldenDominion", new Vector3(-9.8f, -0.2f, 0.4f), 25f, 0f);
+            AddCompanion("Mermaid Companion", "NeonTreasureMermaid", new Vector3(9.8f, -0.2f, 0.4f), -25f, 2.1f);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             Debug.Log("[CashWorld Slots] Preview scene built: " + ScenePath);
@@ -125,7 +125,7 @@ namespace CashWorld.Slots.EditorTools
             go.name = name;
             go.transform.position = pos;
             go.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
-            FloatingCharacter.FitAndCentre(go, 5.2f);
+            FloatingCharacter.FitAndCentre(go, 4.4f);
             go.AddComponent<CompanionHover>().phase = phase;
         }
 
