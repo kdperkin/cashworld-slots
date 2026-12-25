@@ -3,51 +3,29 @@ using UnityEngine;
 namespace CashWorld.Slots
 {
     /// <summary>
-    /// A decorative character that hovers beside the slot machine. On start it scales its model to a target height and
-    /// centres it on its spot, then bobs up and down and sways gently. Purely cosmetic: it never touches the reels or the maths.
+    /// Sizes and centres a decorative full-body character (Poseidon, the mermaid) for the static display beside the
+    /// slot machine. Called by the scene builder, so the scale and position are baked into the scene. Nothing animates,
+    /// and nothing here touches the reels or the maths.
     /// </summary>
-    public class FloatingCharacter : MonoBehaviour
+    public static class FloatingCharacter
     {
-        public float targetHeight = 5.2f;   // world units, roughly the height of the reel window
-        public float bobAmount = 0.22f;
-        public float bobSpeed = 0.9f;
-        public float swayDegrees = 3f;
-        public float phase = 0f;            // offsets the motion so the two characters are not in step
-
-        private Vector3 _anchor;
-        private Quaternion _baseRotation;
-
-        private void Start()
+        /// <summary>Scales the whole model so it is targetHeight tall, then centres it on its position.</summary>
+        public static void FitAndCentre(GameObject go, float targetHeight)
         {
-            FitAndCentre();
-            _anchor = transform.position;
-            _baseRotation = transform.rotation;
-        }
-
-        private void Update()
-        {
-            float t = Time.time * bobSpeed + phase;
-            transform.position = _anchor + Vector3.up * (Mathf.Sin(t) * bobAmount);
-            transform.rotation = _baseRotation * Quaternion.Euler(0f, Mathf.Sin(t * 0.6f) * swayDegrees, Mathf.Sin(t * 0.5f) * 1.5f);
-        }
-
-        private void FitAndCentre()
-        {
-            var bounds = Bounds3();
+            var bounds = Bounds3(go);
             if (bounds.size.y <= 0.0001f) return;
 
-            transform.localScale *= targetHeight / bounds.size.y;
+            go.transform.localScale *= targetHeight / bounds.size.y;
 
-            // Centre the scaled model on this object's position so the anchor is the middle of the character.
-            var target = transform.position;
-            var centre = Bounds3().center;
-            transform.position = target + (target - centre);
+            var target = go.transform.position;
+            var centre = Bounds3(go).center;
+            go.transform.position = target + (target - centre);
         }
 
-        private Bounds Bounds3()
+        private static Bounds Bounds3(GameObject go)
         {
-            var renderers = GetComponentsInChildren<Renderer>();
-            var b = new Bounds(transform.position, Vector3.zero);
+            var renderers = go.GetComponentsInChildren<Renderer>();
+            var b = new Bounds(go.transform.position, Vector3.zero);
             bool any = false;
             foreach (var r in renderers)
             {
