@@ -64,8 +64,8 @@ namespace CashWorld.Slots.EditorTools
             machine.backdrop = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Background/Meshy/Backdrop_7.png");
 
             // decorative companions floating either side of the machine (separate instances; the reel symbols are untouched)
-            AddCompanion("Poseidon Companion", "NeptunesGoldenDominion", new Vector3(-9.8f, -0.2f, 0.4f), 25f, 0f);
-            AddCompanion("Mermaid Companion", "NeonTreasureMermaid", new Vector3(9.8f, -0.2f, 0.4f), -25f, 2.1f);
+            AddCompanion("Poseidon Companion", "NeptunesGoldenDominion", new Vector3(-9.8f, -0.2f, 0.4f), 0f);
+            AddCompanion("Mermaid Companion", "NeonTreasureMermaid", new Vector3(9.8f, -0.2f, 0.4f), 2.1f);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             Debug.Log("[CashWorld Slots] Preview scene built: " + ScenePath);
@@ -116,17 +116,43 @@ namespace CashWorld.Slots.EditorTools
             return p;
         }
 
-        /// <summary>A full-body character standing beside the machine, fitted to the reel height and turned toward it.</summary>
-        private static void AddCompanion(string name, string prefabName, Vector3 pos, float yaw, float phase)
+        /// <summary>A full-body character floating beside the machine, facing the player straight on. It is fitted to the
+        /// reel height, given calm (non-glowing) material copies so its detail shows, and then floats gently in play.</summary>
+        private static void AddCompanion(string name, string prefabName, Vector3 pos, float phase)
         {
             var prefab = Char(prefabName);
             if (!prefab) { Debug.LogWarning("[CashWorld Slots] Companion prefab missing: " + prefabName); return; }
             var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
             go.name = name;
             go.transform.position = pos;
-            go.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            go.transform.rotation = Quaternion.identity;   // straight on to the screen
             FloatingCharacter.FitAndCentre(go, 4.4f);
+            CalmMaterials(go, prefabName);
             go.AddComponent<CompanionHover>().phase = phase;
+        }
+
+        /// <summary>Gives the companion its own material copies with the glow turned off, so its shading and texture read
+        /// clearly. Saved as assets, so the reel symbols that share the same prefab are not affected.</summary>
+        private static void CalmMaterials(GameObject go, string tag)
+        {
+            const string dir = "Assets/Slots/Settings/Companions";
+            if (!AssetDatabase.IsValidFolder(dir)) AssetDatabase.CreateFolder("Assets/Slots/Settings", "Companions");
+            foreach (var r in go.GetComponentsInChildren<Renderer>())
+            {
+                var mats = r.sharedMaterials;
+                for (int i = 0; i < mats.Length; i++)
+                {
+                    if (!mats[i]) continue;
+                    var m = new Material(mats[i]) { name = tag + "_Calm_" + i };
+                    m.SetColor("_EmissionColor", Color.black);
+                    m.DisableKeyword("_EMISSION");
+                    var path = dir + "/" + m.name + ".mat";
+                    AssetDatabase.DeleteAsset(path);
+                    AssetDatabase.CreateAsset(m, path);
+                    mats[i] = AssetDatabase.LoadAssetAtPath<Material>(path);
+                }
+                r.sharedMaterials = mats;
+            }
         }
 
         private static GameObject Char(string name) => AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Characters/" + name + ".prefab");
