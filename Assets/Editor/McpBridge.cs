@@ -10,6 +10,7 @@
 //   stop                      -> exit play mode
 //   screenshot|<path>         -> render the main camera to a PNG at <path> (abs, or relative to project root)
 //   build|<outDir>            -> WebGL build to <outDir> (default Builds/WebGL), then reports the result
+//   menu|<menu path>          -> runs a Unity menu item, e.g. menu|CashWorld/Slots/Build Preview Scene
 //
 // Nothing here depends on the AI Assistant package; it is pure editor scripting.
 
@@ -135,6 +136,12 @@ internal static class McpBridge
 
             case "build":
                 BuildWebGL(id, arg);
+                break;
+
+            case "menu":
+                // runs any Unity menu item, e.g. menu|CashWorld/Slots/Build Preview Scene
+                bool ran = EditorApplication.ExecuteMenuItem(arg);
+                Write(id, ran ? "ok" : "error", (ran ? "ran " : "not found: ") + arg);
                 break;
 
             default:

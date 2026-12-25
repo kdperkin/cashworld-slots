@@ -63,6 +63,10 @@ namespace CashWorld.Slots.EditorTools
             machine.symbols = DefaultSymbols();
             machine.backdrop = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Background/Meshy/Backdrop_7.png");
 
+            // decorative companions floating either side of the machine (separate instances; the reel symbols are untouched)
+            AddCompanion("Poseidon Companion", "NeptunesGoldenDominion", new Vector3(-10f, -0.2f, 0.4f), 25f, 0f);
+            AddCompanion("Mermaid Companion", "NeonTreasureMermaid", new Vector3(10f, -0.2f, 0.4f), -25f, 2.1f);
+
             EditorSceneManager.SaveScene(scene, ScenePath);
             Debug.Log("[CashWorld Slots] Preview scene built: " + ScenePath);
         }
@@ -110,6 +114,17 @@ namespace CashWorld.Slots.EditorTools
             EditorUtility.SetDirty(p);
             AssetDatabase.SaveAssets();
             return p;
+        }
+
+        private static void AddCompanion(string name, string prefabName, Vector3 pos, float yaw, float phase)
+        {
+            var prefab = Char(prefabName);
+            if (!prefab) { Debug.LogWarning("[CashWorld Slots] Companion prefab missing: " + prefabName); return; }
+            var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+            go.name = name;
+            go.transform.position = pos;
+            go.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            go.AddComponent<FloatingCharacter>().phase = phase;
         }
 
         private static GameObject Char(string name) => AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Characters/" + name + ".prefab");
