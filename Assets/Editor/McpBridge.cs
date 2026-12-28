@@ -11,6 +11,8 @@
 //   screenshot|<path>         -> render the main camera to a PNG at <path> (abs, or relative to project root)
 //   build|<outDir>            -> WebGL build to <outDir> (default Builds/WebGL), then reports the result
 //   menu|<menu path>          -> runs a Unity menu item, e.g. menu|CashWorld/Slots/Build Preview Scene
+//   gameshot|<path>           -> play mode only: capture the Game view INCLUDING overlay UI (HUD, canvases)
+//   testfire|on|off           -> play mode only: editor-only visual test fire (no server shot, no balance change)
 //
 // Nothing here depends on the AI Assistant package; it is pure editor scripting.
 
@@ -133,6 +135,29 @@ internal static class McpBridge
             case "screenshot":
                 Screenshot(id, arg);
                 break;
+
+            case "gameshot":
+            {
+                if (!EditorApplication.isPlaying) { Write(id, "error", "gameshot needs play mode"); break; }
+                string gp = string.IsNullOrEmpty(arg) ? Path.Combine(Root, "_mcp", "game.png") : arg;
+                if (!Path.IsPathRooted(gp)) gp = Path.Combine(Root, gp);
+                if (File.Exists(gp)) File.Delete(gp);
+                ScreenCapture.CaptureScreenshot(gp);   // written at end of frame; includes screen-space overlay UI
+                Write(id, "ok", "requested " + gp);
+                break;
+            }
+
+            case "testfire":
+            {
+                if (!EditorApplication.isPlaying) { Write(id, "error", "testfire needs play mode"); break; }
+                var t = AppDomain.CurrentDomain.GetAssemblies()
+                    .Select(a => a.GetType("FishShooter.Gameplay.EditorTestFire")).FirstOrDefault(x => x != null);
+                if (t == null) { Write(id, "error", "EditorTestFire not in this project"); break; }
+                bool on = arg != "off";
+                t.GetMethod("SetOn").Invoke(null, new object[] { on });
+                Write(id, "ok", "testfire " + (on ? "on" : "off"));
+                break;
+            }
 
             case "build":
                 BuildWebGL(id, arg);
