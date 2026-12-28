@@ -137,15 +137,8 @@ internal static class McpBridge
                 break;
 
             case "gameshot":
-            {
-                if (!EditorApplication.isPlaying) { Write(id, "error", "gameshot needs play mode"); break; }
-                string gp = string.IsNullOrEmpty(arg) ? Path.Combine(Root, "_mcp", "game.png") : arg;
-                if (!Path.IsPathRooted(gp)) gp = Path.Combine(Root, gp);
-                if (File.Exists(gp)) File.Delete(gp);
-                ScreenCapture.CaptureScreenshot(gp);   // written at end of frame; includes screen-space overlay UI
-                Write(id, "ok", "requested " + gp);
+                GameShot(id, arg);
                 break;
-            }
 
             case "testfire":
             {
@@ -173,6 +166,47 @@ internal static class McpBridge
                 Write(id, "error", "unknown action: " + action);
                 break;
         }
+    }
+
+    // Camera render WITH the screen-space overlay UI: overlay canvases are moved onto the camera for one frame.
+    private static void GameShot(string id, string arg)
+    {
+        var cam = Camera.main;
+        if (cam == null) { Write(id, "error", "no main camera"); return; }
+        string path = string.IsNullOrEmpty(arg) ? Path.Combine(Root, "_mcp", "game.png") : arg;
+        if (!Path.IsPathRooted(path)) path = Path.Combine(Root, path);
+        var moved = new List<Canvas>();
+        foreach (var c in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None))
+        {
+            if (c == null || !c.isRootCanvas || !c.isActiveAndEnabled || c.renderMode != RenderMode.ScreenSpaceOverlay) continue;
+            c.renderMode = RenderMode.ScreenSpaceCamera;
+            c.worldCamera = cam;
+            c.planeDistance = cam.nearClipPlane + 0.05f + 0.001f * (1000 - Mathf.Clamp(c.sortingOrder, -999, 999));
+            moved.Add(c);
+        }
+        int w = 1280, h = 720;
+        var rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32) { antiAliasing = 2 };
+        var prev = cam.targetTexture;
+        try
+        {
+            cam.targetTexture = rt;
+            Canvas.ForceUpdateCanvases();
+            cam.Render();
+            RenderTexture.active = rt;
+            var tex = new Texture2D(w, h, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, w, h), 0, 0);
+            tex.Apply();
+            File.WriteAllBytes(path, tex.EncodeToPNG());
+            UnityEngine.Object.DestroyImmediate(tex);
+        }
+        finally
+        {
+            cam.targetTexture = prev;
+            RenderTexture.active = null;
+            foreach (var c in moved) if (c != null) c.renderMode = RenderMode.ScreenSpaceOverlay;
+            UnityEngine.Object.DestroyImmediate(rt);
+        }
+        Write(id, "ok", "wrote " + path + " (" + moved.Count + " overlay canvases included)");
     }
 
     private static void Screenshot(string id, string arg)
