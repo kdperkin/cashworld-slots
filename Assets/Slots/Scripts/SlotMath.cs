@@ -13,7 +13,7 @@ namespace CashWorld.Slots
         public string symbol;       // symbol id
         public int count;           // 3, 4 or 5 in a row from the left
         public int multiplier;      // wild multipliers on this line, multiplied together
-        public long win;            // points, already times the bet and any free-spin multiplier
+        public double win;            // points, already times the bet and any free-spin multiplier
     }
 
     [Serializable]
@@ -23,22 +23,22 @@ namespace CashWorld.Slots
         public int[] wildMults;     // same layout; 1 unless the cell is a wild
         public SpinLine[] lines;
         public int crabs;           // bonus scatters showing
-        public long scatterWin;     // points
+        public double scatterWin;     // points
         public int freeSpinsAwarded;
         public int addedSpins;      // free spins added by crabs during free spins
         public int multiplier;      // free-spin multiplier for this spin (1 on the paid spin)
-        public long win;            // points this spin paid
+        public double win;            // points this spin paid
     }
 
     [Serializable]
     public class SpinResult
     {
         public string spinId;
-        public long bet;
-        public long win;            // points credited for the spin and its whole bonus
-        public long fullWin;        // before a daily cap or max-win clamp
+        public double bet;
+        public double win;            // points credited for the spin and its whole bonus
+        public double fullWin;        // before a daily cap or max-win clamp
         public bool limitClamped;
-        public long balance;        // wallet after the spin
+        public double balance;        // wallet after the spin
         public int totalMultiple;
         public SpinView @base;
         public SpinView[] free;
@@ -55,7 +55,8 @@ namespace CashWorld.Slots
     public static class SlotMath
     {
         public const string Wild = "Wild", Bonus = "Bonus";
-        public static readonly int[] BetLadder = { 1, 2, 3, 5, 10, 20, 50, 100 };
+        /// <summary>Bets in dollars, the same list the server accepts (galaxy BET_LADDER).</summary>
+        public static readonly double[] BetLadder = { 0.25, 0.5, 1, 2, 3, 5, 10, 15, 20, 30, 50, 100 };
 
         public static readonly Dictionary<string, int[]> Pays = new Dictionary<string, int[]>
         {
@@ -187,7 +188,7 @@ namespace CashWorld.Slots
         }
 
         /// <summary>One demo spin with its whole free-spin bonus, priced in points for this bet.</summary>
-        public static SpinResult Play(long bet, long balanceBefore, Func<double> rng = null)
+        public static SpinResult Play(double bet, double balanceBefore, Func<double> rng = null)
         {
             rng = rng ?? (() => UnityEngine.Random.value * 0.9999999);
             var b = Grid(rng);
@@ -211,7 +212,7 @@ namespace CashWorld.Slots
                 totalMult += m * ladder;
                 if (m > 0 && step < FreeLadder.Length - 1) step++;
             }
-            long win = totalMult * bet;
+            double win = totalMult * bet;
             return new SpinResult
             {
                 spinId = Guid.NewGuid().ToString("N"), bet = bet, win = win, fullWin = win, balance = balanceBefore - bet + win,
@@ -219,7 +220,7 @@ namespace CashWorld.Slots
             };
         }
 
-        static void ScaleView(SpinView v, long bet, int freeMult, long multiple)
+        static void ScaleView(SpinView v, double bet, int freeMult, long multiple)
         {
             foreach (var l in v.lines) l.win *= bet * freeMult;
             v.scatterWin *= bet * freeMult;

@@ -17,7 +17,7 @@ namespace CashWorld.Slots
     {
         public static SlotsServer Instance { get; private set; }
         public static bool Online => Instance != null && Instance.IsLoggedIn;
-        public static event Action<long> BalanceUpdated;
+        public static event Action<double> BalanceUpdated;
 
         [Tooltip("Backend base URL, no trailing slash.")]
         public string baseUrl = "https://cashworld-backend-production.up.railway.app";
@@ -30,7 +30,7 @@ namespace CashWorld.Slots
 
         public string AccessToken { get; private set; }
         public string Username { get; private set; }
-        public long Points { get; private set; }
+        public double Points { get; private set; }
         public bool CanPlay { get; private set; }
         public bool IsLoggedIn => !string.IsNullOrEmpty(AccessToken);
 
@@ -132,7 +132,7 @@ namespace CashWorld.Slots
                 if (req.result == UnityWebRequest.Result.Success)
                 {
                     var me = JsonUtility.FromJson<MeResponse>(req.downloadHandler.text);
-                    if (me != null && me.balance >= 0) Points = (long)me.balance;
+                    if (me != null && me.balance >= 0) Points = me.balance;
                 }
             }
             if (string.IsNullOrEmpty(Username)) Username = "PLAYER";
@@ -146,7 +146,7 @@ namespace CashWorld.Slots
         [Serializable] private class LoginWallet { public double points; }
         [Serializable] private class LoginResponse { public string accessToken; public LoginUser user; public LoginWallet wallet; }
         [Serializable] private class ConfigResponse { public bool canPlay; public bool open; }
-        [Serializable] private class SpinBody { public long bet; public string spinId; }
+        [Serializable] private class SpinBody { public double bet; public string spinId; }
         [Serializable] private class MeResponse { public double balance; }
         [Serializable] private class ErrorBody { public string error; public string message; }
 
@@ -163,7 +163,7 @@ namespace CashWorld.Slots
                 if (res == null || string.IsNullOrEmpty(res.accessToken)) { done?.Invoke(false, "Sign in failed."); yield break; }
                 AccessToken = res.accessToken;
                 Username = res.user != null ? res.user.username : username;
-                Points = res.wallet != null ? (long)res.wallet.points : 0;
+                Points = res.wallet != null ? res.wallet.points : 0;
             }
             using (var req = UnityWebRequest.Get(baseUrl + "/api/slots/config"))
             {
@@ -181,9 +181,9 @@ namespace CashWorld.Slots
         public void Logout() { AccessToken = null; Username = null; Points = 0; CanPlay = false; }
 
         /// <summary>One paid spin. The server debits the bet, decides the result and credits the win before answering.</summary>
-        public void Spin(long bet, string spinId, Action<SpinResult> done) => StartCoroutine(SpinRoutine(bet, spinId, done));
+        public void Spin(double bet, string spinId, Action<SpinResult> done) => StartCoroutine(SpinRoutine(bet, spinId, done));
 
-        private IEnumerator SpinRoutine(long bet, string spinId, Action<SpinResult> done)
+        private IEnumerator SpinRoutine(double bet, string spinId, Action<SpinResult> done)
         {
             if (!IsLoggedIn) { done?.Invoke(new SpinResult { spinId = spinId, error = "Not signed in." }); yield break; }
             // a dropped connection is retried with the same spinId: the server never charges the same spin twice
@@ -228,7 +228,7 @@ namespace CashWorld.Slots
                     if (req.result != UnityWebRequest.Result.Success) continue;
                     var me = JsonUtility.FromJson<MeResponse>(req.downloadHandler.text);
                     if (me == null || me.balance < 0) continue;
-                    Points = (long)me.balance;
+                    Points = me.balance;
                     BalanceUpdated?.Invoke(Points);
                 }
             }
