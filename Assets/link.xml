@@ -1,0 +1,5 @@
+<linker>
+  <!-- The machine's buttons are primitives made at run time; their colliders must survive engine code stripping
+       in the WebGL build, or taps on SPIN and the bet buttons do nothing. -->
+  <assembly fullname="UnityEngine.PhysicsModule" preserve="all"/>
+</linker>

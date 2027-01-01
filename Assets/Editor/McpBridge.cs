@@ -242,8 +242,21 @@ internal static class McpBridge
     private static void BuildWebGL(string id, string arg)
     {
         string outDir = string.IsNullOrEmpty(arg) ? Path.Combine(Root, "Builds", "WebGL") : (Path.IsPathRooted(arg) ? arg : Path.Combine(Root, arg));
-        var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
+        // The slots game lives in its own scene; the template SampleScene in Build Settings is empty, so never ship that.
+        const string slotsScene = "Assets/Slots/Scenes/CashWorldSlots_Preview.unity";
+        var scenes = File.Exists(Path.Combine(Root, slotsScene))
+            ? new[] { slotsScene }
+            : EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
         if (scenes.Length == 0) scenes = new[] { EditorSceneManager.GetActiveScene().path };
+        if (EditorApplication.isPlaying) { Write(id, "error", "still in play mode; send stop first"); return; }
+        EditorSceneManager.SaveOpenScenes();
+        // Web hosting: same file format as Galaxy Raid (.unityweb, unpacked by Unity's own loader, no special server headers).
+        PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Brotli;
+        PlayerSettings.WebGL.decompressionFallback = true;
+        PlayerSettings.WebGL.nameFilesAsHashes = false;
+        PlayerSettings.companyName = "CashWorld";
+        PlayerSettings.productName = "CashWorld: Galaxy Fortune";
+
 
         var opts = new BuildPlayerOptions
         {
