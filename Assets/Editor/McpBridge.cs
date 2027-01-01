@@ -156,6 +156,14 @@ internal static class McpBridge
                 BuildWebGL(id, arg);
                 break;
 
+            case "open":
+                // re-reads a scene from disk (drops whatever the editor holds in memory), e.g. open|Assets/Slots/Scenes/CashWorldSlots_Preview.unity
+                if (EditorApplication.isPlaying) { Write(id, "error", "in play mode"); break; }
+                AssetDatabase.Refresh();
+                EditorSceneManager.OpenScene(arg, OpenSceneMode.Single);
+                Write(id, "ok", "opened " + arg);
+                break;
+
             case "menu":
                 // runs any Unity menu item, e.g. menu|CashWorld/Slots/Build Preview Scene
                 bool ran = EditorApplication.ExecuteMenuItem(arg);
@@ -249,7 +257,6 @@ internal static class McpBridge
             : EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
         if (scenes.Length == 0) scenes = new[] { EditorSceneManager.GetActiveScene().path };
         if (EditorApplication.isPlaying) { Write(id, "error", "still in play mode; send stop first"); return; }
-        EditorSceneManager.SaveOpenScenes();
         // Web hosting: same file format as Galaxy Raid (.unityweb, unpacked by Unity's own loader, no special server headers).
         PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Brotli;
         PlayerSettings.WebGL.decompressionFallback = true;
