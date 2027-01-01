@@ -64,7 +64,7 @@ namespace CashWorld.Slots
         /// Decides how the game opens. With autoStart on, the sign-in card never appears:
         ///   - WebGL: if the arcade page passed a session token (?token=...), sign in with it → real points.
         ///   - Editor: if a test login is stored on this machine (EditorPrefs, never in the build or repo), sign in with it.
-        ///   - Otherwise: start in demo so the game is playable right away.
+        ///   - Otherwise: the sign-in card opens. Players get no practice credits.
         /// With autoStart off, the old sign-in card drives everything, exactly as before.
         /// </summary>
         private IEnumerator BootFlow()
@@ -95,7 +95,8 @@ namespace CashWorld.Slots
                 yield return StartCoroutine(TokenSignIn(token, ok => { good = ok; done = true; }));
                 if (good) { machine?.UseServer(); yield break; }
             }
-            machine?.UseDemo();                  // no account on hand → practice credits, no card
+            machine?.UseDemo();                  // reels stay drawn behind the card; taps are blocked while it is open
+            SlotsLogin.Visible = true;           // no account on hand → the regular sign-in card (no practice play)
         }
 
         /// <summary>In the WebGL build the arcade page carries the signed-in player's token in the URL: ...index.html?token=XXXX</summary>

@@ -4,7 +4,7 @@ namespace CashWorld.Slots
 {
     /// <summary>
     /// Galaxy Fortune sign-in card (same look as the Galaxy Raid one). Signed in: real points, server-decided spins.
-    /// "Play demo" closes the card with practice credits. A corner button signs in or out at any time.
+    /// There is no practice-credit option for players (owner, 2026-12-31: a regular sign-in only). A corner button signs out.
     /// </summary>
     public class SlotsLogin : MonoBehaviour
     {
@@ -88,13 +88,13 @@ namespace CashWorld.Slots
 
             float fieldH = 58 * s, gap = 10 * s, pad = 28 * s;
             float w = Mathf.Min(Screen.width * 0.9f, 560 * s);
-            float h = pad + 44 * s + 26 * s + (22 * s + fieldH) * 2 + gap * 4 + 62 * s + 46 * s + 30 * s + pad;
+            float h = pad + 44 * s + 26 * s + (22 * s + fieldH) * 2 + gap * 3 + 62 * s + 34 * s + pad;
             h = Mathf.Min(h, Screen.height * 0.96f);
             var r = new Rect((Screen.width - w) / 2, (Screen.height - h) / 2, w, h);
             GUI.Box(r, GUIContent.none, _box);
             GUILayout.BeginArea(new Rect(r.x + pad, r.y + pad * 0.7f, w - pad * 2, h - pad));
             GUILayout.Label("GALAXY FORTUNE", _title, GUILayout.Height(44 * s));
-            GUILayout.Label("Sign in with your CashWorld account to play for points.", _label, GUILayout.Height(26 * s));
+            GUILayout.Label("Sign in with your CashWorld account to play.", _label, GUILayout.Height(26 * s));
             GUILayout.Label("USERNAME", _label, GUILayout.Height(22 * s));
             _user = GUILayout.TextField(_user, 40, _field, GUILayout.Height(fieldH));
             GUILayout.Space(gap);
@@ -103,8 +103,6 @@ namespace CashWorld.Slots
             GUILayout.Space(gap * 1.6f);
             GUI.enabled = !_busy;
             if (GUILayout.Button(_busy ? "SIGNING IN..." : "SIGN IN", _button, GUILayout.Height(62 * s))) SignIn();
-            GUILayout.Space(gap);
-            if (GUILayout.Button("PLAY DEMO (practice credits)", _ghost, GUILayout.Height(46 * s))) PlayDemo();
             GUI.enabled = true;
             if (!string.IsNullOrEmpty(_message)) GUILayout.Label(_message, _small, GUILayout.Height(30 * s));
             GUILayout.EndArea();
