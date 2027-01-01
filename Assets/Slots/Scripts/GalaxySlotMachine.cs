@@ -45,7 +45,7 @@ namespace CashWorld.Slots
 
         [Header("Play")]
         [Tooltip("Practice credits for demo play (signed out).")] public long startBalance = 1000;
-        public int betIndex = 0;
+        public int betIndex = 0;                  // 25 cents
         [Tooltip("Demo only: spins by itself every few seconds.")] public bool previewAutoSpin;
         [Tooltip("Demo only: this spin number is redrawn until it is a 10x+ win, to show the win show. 0 = off.")] public int previewBigWinOnSpin;
         [Tooltip("Demo only: this spin number is redrawn until it triggers free spins. 0 = off.")] public int previewFreeSpinsOnSpin;
@@ -83,7 +83,7 @@ namespace CashWorld.Slots
         private readonly Reel[] _reels = new Reel[Reels];
         private int[,] _grid = new int[Reels, Rows];
         private int[,] _wildMult = new int[Reels, Rows];
-        private long _balance, _win, _demoBalance;
+        private double _balance, _win, _demoBalance;
         private bool _busy, _online;
         private TextMeshPro _modeTag;
         private readonly Dictionary<string, int> _index = new Dictionary<string, int>();
@@ -104,8 +104,8 @@ namespace CashWorld.Slots
         private int _wildIndex = -1, _bonusIndex = -1, _totalWeight;
         private Transform _banner;
 
-        private static int[] BetLadder => SlotMath.BetLadder;
-        private long Bet => BetLadder[Mathf.Clamp(betIndex, 0, BetLadder.Length - 1)];
+        private static double[] BetLadder => SlotMath.BetLadder;
+        private double Bet => BetLadder[Mathf.Clamp(betIndex, 0, BetLadder.Length - 1)];
         private float Top => Rows * cellH * 0.5f;
         private float RowY(int k) => (1 - k) * cellH;            // k = 0 top, 1 middle, 2 bottom, -1 the spare above
         private float ReelX(int r) => (r - (Reels - 1) * 0.5f) * cellW;
@@ -142,7 +142,7 @@ namespace CashWorld.Slots
 
         private void OnDestroy() { SlotsServer.BalanceUpdated -= OnServerBalance; }
 
-        private void OnServerBalance(long points)
+        private void OnServerBalance(double points)
         {
             if (!_online || _busy) return;   // never jump the balance in the middle of a spin's count-up
             _balance = points; UpdateHud();
@@ -519,7 +519,7 @@ namespace CashWorld.Slots
             if (_balance < Bet) { ShowMessage(_online ? "NOT ENOUGH POINTS" : "NOT ENOUGH CREDITS", CasinoText.Style.Warning); yield break; }
             _busy = true;
             _spinCount++;
-            long bet = Bet, before = _balance;
+            double bet = Bet, before = _balance;
             _balance -= bet; _win = 0;
             UpdateHud();
             ClearWins();
@@ -546,7 +546,7 @@ namespace CashWorld.Slots
                 yield break;
             }
 
-            long shown = 0;
+            double shown = 0;
             yield return StartCoroutine(ShowView(res.@base, bet, shown, v => shown = v));
 
             if (res.free != null && res.free.Length > 0)
@@ -578,7 +578,7 @@ namespace CashWorld.Slots
             }
 
             // the whole spin's result: big-win show, then settle the balance to what the server says
-            float multiple = bet > 0 ? res.win / (float)bet : 0f;
+            float multiple = bet > 0 ? (float)(res.win / bet) : 0f;
             if (multiple >= 10f)
             {
                 ShowBanner("Effects/WinBanners/Big_Win_HD");
@@ -595,8 +595,8 @@ namespace CashWorld.Slots
             if (res.win > 0)
             {
                 float d = Mathf.Clamp(0.6f + multiple * 0.03f, 0.6f, 3f), t = 0f;
-                long from = shown;
-                while (t < d) { t += Time.deltaTime; _win = (long)Mathf.Lerp(from, res.win, t / d); UpdateHud(); yield return null; }
+                double from = shown;
+                while (t < d) { t += Time.deltaTime; _win = System.Math.Round(from + (res.win - from) * Mathf.Clamp01(t / d), res.win % 1 == 0 && from % 1 == 0 ? 0 : 2); UpdateHud(); yield return null; }
                 _win = res.win;
                 Play("07_Coins_Into_Metal_Tray", 0.6f);
             }
@@ -608,7 +608,7 @@ namespace CashWorld.Slots
         }
 
         /// <summary>Demo maths; the preview flags redraw until the wanted kind of spin turns up.</summary>
-        private SpinResult DemoSpin(long bet, long before)
+        private SpinResult DemoSpin(double bet, double before)
         {
             var r = SlotMath.Play(bet, before);
             for (int guard = 0; guard < 20000; guard++)
@@ -729,9 +729,9 @@ namespace CashWorld.Slots
         // ------------------------------------------------------------------ wins
 
         /// <summary>Shows one spin's winning lines and crabs (as decided by the server) and counts its win onto the meter.</summary>
-        private IEnumerator ShowView(SpinView v, long bet, long shownBefore, System.Action<long> setShown)
+        private IEnumerator ShowView(SpinView v, double bet, double shownBefore, System.Action<double> setShown)
         {
-            long shown = shownBefore;
+            double shown = shownBefore;
             if (v.lines != null)
                 foreach (var w in v.lines)
                 {
@@ -745,7 +745,7 @@ namespace CashWorld.Slots
                     DrawLine(pts, LineColors[w.line % LineColors.Length]);
                     int mr = Mathf.Min(2, w.count - 1);
                     var mid = _reels[mr].cells[Lines[w.line][mr] + 1].root.position;
-                    CasinoFx.Win(mid + new Vector3(0f, 0f, -1.2f), w.win / (float)Mathf.Max(1, bet) * 10f, false, 1.6f);
+                    CasinoFx.Win(mid + new Vector3(0f, 0f, -1.2f), (float)(w.win / System.Math.Max(0.01, bet)) * 10f, false, 1.6f);
                     Play("11_Arcade_Win_Jingle", 0.7f);
                     if (w.multiplier > 1) ShowMessage($"WILD x{w.multiplier}!  {Money(w.win)}", CasinoText.Style.Combo);
                     shown += w.win; _win = shown; UpdateHud();
@@ -819,7 +819,8 @@ namespace CashWorld.Slots
 
         // ------------------------------------------------------------------ hud & sound
 
-        private static string Money(long v) => v.ToString("N0");
+        /// <summary>Whole dollars stay whole; cents show only when there are any.</summary>
+        private static string Money(double v) => v.ToString(System.Math.Abs(v - System.Math.Round(v)) > 0.004 ? "N2" : "N0");
 
         private void UpdateHud()
         {
